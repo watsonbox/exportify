@@ -235,8 +235,14 @@ exports[`playlist loading 1`] = `
               </svg>
             </td>
             <td
-              class="text-end"
+              class="text-end text-nowrap"
             >
+              <button
+                class="btn-xs me-2 btn btn-outline-secondary"
+                type="button"
+              >
+                Check tracks
+              </button>
               <button
                 class="text-nowrap btn-xs btn btn-primary"
                 type="submit"
@@ -328,8 +334,14 @@ exports[`playlist loading 1`] = `
               </svg>
             </td>
             <td
-              class="text-end"
+              class="text-end text-nowrap"
             >
+              <button
+                class="btn-xs me-2 btn btn-outline-secondary"
+                type="button"
+              >
+                Check tracks
+              </button>
               <button
                 class="text-nowrap btn-xs btn btn-primary"
                 type="submit"

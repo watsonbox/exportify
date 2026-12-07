@@ -7,6 +7,7 @@ import PlaylistExporter from "./PlaylistExporter"
 import SavedAlbumsExporter from "./SavedAlbumsExporter"
 import { ExportablePlaylist, PlaylistPlaceholder } from "./data/PlaylistsData"
 import { ExportConfig } from "./ConfigDropdown"
+import TrackAvailabilityModal from "./TrackAvailabilityModal"
 
 interface PlaylistRowProps extends WithTranslation {
   playlist: ExportablePlaylist | PlaylistPlaceholder,
@@ -16,8 +17,11 @@ interface PlaylistRowProps extends WithTranslation {
 
 class PlaylistRow extends React.Component<PlaylistRowProps> {
   state = {
-    exporting: false
+    exporting: false,
+    checking: false
   }
+
+  closeAvailability = () => this.setState({ checking: false })
 
   exportPlaylist = (playlist: ExportablePlaylist) => {
     this.setState(
@@ -73,10 +77,12 @@ class PlaylistRow extends React.Component<PlaylistRowProps> {
         <td className="d-none d-sm-table-cell">{"albums" in playlist ? <>{playlist.albums.total} <span className="small opacity-75">{this.props.i18n.t("saved_albums.album", { count: playlist.albums.total })}</span></> : playlist.tracks.total}</td>
         <td className="d-none d-sm-table-cell">{this.renderTickCross(playlist.public)}</td>
         <td className="d-none d-md-table-cell">{this.renderTickCross(playlist.collaborative)}</td>
-        <td className="text-end">
+        <td className="text-end text-nowrap">
+          {!("albums" in playlist) && <Button variant="outline-secondary" onClick={() => this.setState({ checking: true })} className="btn-xs me-2">Check tracks</Button>}
           <Button type="submit" variant="primary" onClick={() => this.exportPlaylist(playlist)} disabled={this.state.exporting} className="text-nowrap btn-xs">
             <FontAwesomeIcon icon={['fas', this.state.exporting ? 'sync' : 'download']} size="sm" spin={this.state.exporting} /> {this.props.i18n.t("playlist.export")}
           </Button>
+          {this.state.checking && !("albums" in playlist) && <TrackAvailabilityModal playlist={playlist} onClose={this.closeAvailability} onApiError={this.props.onApiError} />}
         </td>
       </tr>
     );

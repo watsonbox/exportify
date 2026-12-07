@@ -89,6 +89,8 @@ export interface Track {
   id: string | null
   is_local: boolean
   is_playable?: boolean
+  linked_from?: { uri: string }
+  restrictions?: { reason?: string }
   name: string
   popularity: number
   preview_url: string | null
