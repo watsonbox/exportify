@@ -9,7 +9,7 @@ import { Track } from "../spotify"
 const baseHeaders = [
   "Track URI", "Track Name", "Artist URI(s)", "Artist Name(s)", "Album URI", "Album Name", "Album Artist URI(s)",
   "Album Artist Name(s)", "Album Release Date", "Album Image URL", "Disc Number", "Track Number", "Track Duration (ms)",
-  "Track Preview URL", "Explicit", "Popularity", "ISRC", "Added By", "Added At",
+  "Track Preview URL", "Explicit", "Popularity", "ISRC", "Added By", "Added At", "Is Playable", "Restriction Reason", "Relinked",
 ]
 
 const playlist = buildPlaylist({ id: 'p1', name: 'Mixtape', tracks: { total: 1 } })
@@ -62,6 +62,8 @@ describe("PlaylistExporter", () => {
       "Artist Name(s)": "A\\, B",
       "Added By": "spotify:user:dj",
       "Added At": "2024-01-02T03:04:05Z",
+      "Is Playable": "TRUE",
+      "Relinked": "FALSE",
     })])
   })
 

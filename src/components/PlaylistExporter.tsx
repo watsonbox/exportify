@@ -8,6 +8,7 @@ import TracksAudioFeaturesData from "components/data/TracksAudioFeaturesData"
 import TracksAlbumData from "components/data/TracksAlbumData"
 import { TracksPlaylist } from "components/data/PlaylistsData"
 import { ExportConfig } from "components/ConfigDropdown"
+import { getTrackAvailability } from "components/data/TrackAvailability"
 
 class TracksCsvFile {
   playlist: TracksPlaylist
@@ -96,6 +97,13 @@ class PlaylistExporter {
 
     // Add base data before existing (item) data, for backward compatibility
     await tracksCsvFile.addData(tracksBaseData, true)
+
+    const availability = await getTrackAvailability(tracks)
+    tracksCsvFile.columnNames.push("Is Playable", "Restriction Reason", "Relinked")
+    tracksCsvFile.lineTrackData.forEach((row, index) => {
+      const status = availability.get(tracks[index].uri)
+      row.push(status?.playable || "UNKNOWN", status?.reason || "", status?.relinked || "UNKNOWN")
+    })
 
     if (this.config.includeArtistsData) {
       await tracksCsvFile.addData(new TracksArtistsData(tracks))

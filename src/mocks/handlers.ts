@@ -103,6 +103,10 @@ const tracksPage = (items: object[]) => pagedGet(ghostpoetTracksUrl, items, 100)
 export const handlers = [
   http.options(`${API}/me`, () => HttpResponse.text('body')),
 
+  spotifyGet(`${API}/tracks`, request => ({
+    tracks: (new URL(request.url).searchParams.get('ids') || '').split(',').map(id => buildTrack({ id, is_playable: true }))
+  })),
+
   spotifyGet(`${API}/me`, () => buildMe({ id: 'watsonbox', display_name: 'watsonbox' })),
 
   pagedGet(`${API}/me/tracks`, [buildSavedTrack({ added_at: '2020-07-19T09:24:39Z', track: crying })]),

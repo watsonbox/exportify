@@ -30,6 +30,7 @@ const likedRequests = [
   'https://api.spotify.com/v1/me/tracks',
   'https://api.spotify.com/v1/me/albums?limit=1',
   'https://api.spotify.com/v1/me/tracks?offset=0&limit=50',
+  'https://api.spotify.com/v1/tracks?ids=1GrLfs4TEvAZ86HVzXHchS&market=from_token',
 ]
 
 const crying = {
@@ -52,6 +53,9 @@ const crying = {
   "ISRC": "UK4UP1300002",
   "Added By": "",
   "Added At": "2020-07-19T09:24:39Z",
+  "Is Playable": "TRUE",
+  "Restriction Reason": "",
+  "Relinked": "FALSE",
 }
 
 const ghostpoetTrack = {
@@ -67,6 +71,9 @@ const ghostpoetTrack = {
   "Explicit": "false",
   "Added By": "spotify:user:watsonbox",
   "Added At": "2020-11-03T15:19:04Z",
+  "Is Playable": "TRUE",
+  "Restriction Reason": "",
+  "Relinked": "FALSE",
 }
 
 const oneTwos = {
@@ -111,6 +118,9 @@ const localTrack = (name: string, artist: string, durationMs: number) => ({
   "ISRC": "",
   "Added By": "spotify:user:u8ins5esg43wtxk4h66o5d1nb",
   "Added At": "2021-02-24T06:12:40Z",
+  "Is Playable": "UNKNOWN",
+  "Restriction Reason": "",
+  "Relinked": "UNKNOWN",
 })
 
 const requestedUrls = () => handlerCalled.mock.calls.map(([url]) => url)

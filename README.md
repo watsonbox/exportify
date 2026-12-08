@@ -134,6 +134,108 @@ Certain search queries have special meaning:
 | `owner:me` | Only show playlists I own |
 | `owner:[owner]` | Only show playlists owned by `[owner]` |
 
+## Track Playability Enhancement (TokyoWars Fork)
+
+This fork adds Spotify track availability checking to the original [Exportify](https://github.com/watsonbox/exportify) project.
+
+**New features:**
+- Check Tracks button for inspecting playlist availability.
+- Playable, Unavailable, Relinked, and Unknown track status indicators.
+- Filtering to help identify unavailable tracks.
+- Additional track availability information in CSV exports.
+- Read-only operation: no Spotify playlists are modified.
+
+See [PLAYABILITY.md](PLAYABILITY.md) for further details.
+
+### Run locally (macOS, Windows, Linux)
+
+**Prerequisites:**
+
+- Node.js and npm installed.
+- A Spotify account.
+- A compatible Spotify Developer application and Client ID if required for local authentication.
+
+**1. Download the Playability version**
+
+Clone the feature branch:
+
+```bash
+git clone --branch feature/track-playability https://github.com/TokyoWars/exportify.git
+cd exportify
+```
+
+Alternatively, use GitHub's **Code → Download ZIP** option while viewing the feature branch, extract the ZIP, and open a terminal in the extracted directory.
+
+**2. Install dependencies**
+
+```bash
+npx --yes pnpm@10 install
+```
+
+**3. Start Exportify**
+
+```bash
+npx --yes pnpm@10 start
+```
+
+**4. Open the application**
+
+Visit:
+
+http://127.0.0.1:3000
+
+Keep the terminal running while using Exportify.
+
+**5. Authenticate with Spotify**
+
+Click **Get Started** and authorize Spotify access.
+
+If local authentication requires your own Spotify application:
+
+1. Visit https://developer.spotify.com/dashboard.
+2. Create or select a Spotify app.
+3. Register `http://127.0.0.1:3000/` as its redirect URI.
+4. Open Exportify using:
+
+   `http://127.0.0.1:3000/?app_client_id=YOUR_CLIENT_ID`
+
+Replace `YOUR_CLIENT_ID` with your own Spotify application's Client ID.
+
+Spotify Developer access and app-user restrictions may apply. Do not publish a Spotify Client Secret.
+
+**6. Check track availability**
+
+Once signed in:
+
+1. Find the desired playlist.
+2. Click **Check Tracks**.
+3. Review the availability indicators.
+4. Use the available filters to identify problematic tracks.
+5. Export the playlist to CSV for further analysis.
+
+Availability is determined from Spotify API information and may vary by market. An Unknown status does not necessarily mean a track is unplayable.
+
+### Run automated tests
+
+```bash
+npx --yes pnpm@10 exec vitest run
+```
+
+### Build for production
+
+```bash
+npx --yes pnpm@10 build
+```
+
+**Verification:** The contribution passed 294 automated tests across 15 test files, with successful TypeScript compilation and a production build on December 7, 2026.
+
+### Credits
+
+Original Exportify project: [watsonbox/exportify](https://github.com/watsonbox/exportify)
+
+Track Playability Enhancement: [TokyoWars](https://github.com/TokyoWars), with AI-assisted implementation.
+
+Licensed under the original project's MIT license.
 
 ## Development
 
