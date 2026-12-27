@@ -71,12 +71,12 @@ class SavedAlbumsExporter {
     const requests = []
 
     for (let offset = 0; offset < this.playlist.albums.total; offset = offset + LIMIT) {
-      requests.push(apiCall<Paging<SavedAlbum>>(`${this.playlist.albums.href}?offset=${offset}&limit=${LIMIT}`))
+      requests.push(apiCall<Paging<SavedAlbum | null>>(`${this.playlist.albums.href}?offset=${offset}&limit=${LIMIT}`))
     }
 
     const responses = await Promise.all(requests)
 
-    return responses.flatMap(response => response.data.items)
+    return responses.flatMap(response => response.data.items).filter((savedAlbum): savedAlbum is SavedAlbum => savedAlbum !== null)
   }
 }
 
