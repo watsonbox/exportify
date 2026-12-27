@@ -248,6 +248,12 @@ describe("saved albums", () => {
     expect(requestedUrls()).toEqual([...likedRequests.slice(0, 4), `${API}/me/albums?offset=0&limit=50`])
   })
 
+  test("skips null saved album entries across pages", async () => {
+    serveSavedAlbums([...Array(49).fill(liveSavedAlbums.body.items[0]), null, liveSavedAlbums.body.items[1], null] as object[])
+    const { records } = await exportPlaylist('Saved Albums')
+    expect(records.map(record => record['Album Name'])).toEqual([...Array(49).fill(liveAlbumNames[0]), liveAlbumNames[1]])
+    expect(requestedUrls()).toContain(`${API}/me/albums?offset=50&limit=50`)
+  })
   test("artist names are escaped and missing values left blank", async () => {
     serveSavedAlbums([buildSavedAlbum({
       added_at: '2026-10-18T10:00:00Z',
